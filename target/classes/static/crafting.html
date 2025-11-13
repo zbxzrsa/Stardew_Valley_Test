@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>物品制作 - 星露谷物语</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="crafting.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fas fa-seedling"></i>
+          <span>星露谷物语</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="subpage-hero">
+      <h1>物品制作图鉴</h1>
+      <p>探索各种物品的制作方法</p>
+      <div class="crafting-search">
+        <input type="text" placeholder="搜索物品..." />
+        <i class="fas fa-search"></i>
+      </div>
+    </div>
+
+    <main class="subpage-content">
+      <div class="crafting-container">
+        <div class="crafting-categories">
+          <button class="category-btn active" data-category="tools">
+            <i class="fas fa-tools"></i>
+            <span>工具</span>
+          </button>
+          <button class="category-btn" data-category="furniture">
+            <i class="fas fa-couch"></i>
+            <span>家具</span>
+          </button>
+          <button class="category-btn" data-category="artisan">
+            <i class="fas fa-wine-bottle"></i>
+            <span>工匠品</span>
+          </button>
+          <button class="category-btn" data-category="farming">
+            <i class="fas fa-seedling"></i>
+            <span>农业</span>
+          </button>
+          <button class="category-btn" data-category="machines">
+            <i class="fas fa-cog"></i>
+            <span>机器</span>
+          </button>
+        </div>
+
+        <div class="crafting-grid">
+          <div class="recipe-card" data-category="tools">
+            <div class="recipe-header">
+              <img src="items/copper-axe.png" alt="铜斧" />
+              <h3>铜斧</h3>
+              <span class="recipe-type">工具</span>
+            </div>
+            <div class="recipe-materials">
+              <h4>所需材料</h4>
+              <div class="materials-list">
+                <div class="material-item">
+                  <img src="items/copper-bar.png" alt="铜锭" />
+                  <span>铜锭 x5</span>
+                  <div class="material-tooltip">
+                    <p>在熔炉中熔炼铜矿石获得</p>
+                  </div>
+                </div>
+                <div class="material-item">
+                  <img src="items/wood.png" alt="木材" />
+                  <span>木材 x10</span>
+                </div>
+              </div>
+            </div>
+            <div class="recipe-details">
+              <div class="detail-item">
+                <i class="fas fa-hammer"></i>
+                <span>制作地点: 铁匠铺</span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-star"></i>
+                <span>解锁条件: 采矿等级2</span>
+              </div>
+            </div>
+            <div class="recipe-description">
+              <p>更高效的伐木工具，可以砍倒更大的树木。</p>
+            </div>
+          </div>
+
+          <div class="recipe-card" data-category="machines">
+            <div class="recipe-header">
+              <img src="items/keg.png" alt="酿酒桶" />
+              <h3>酿酒桶</h3>
+              <span class="recipe-type">机器</span>
+            </div>
+            <div class="recipe-materials">
+              <h4>所需材料</h4>
+              <div class="materials-list">
+                <div class="material-item">
+                  <img src="items/oak.png" alt="橡木" />
+                  <span>橡木 x30</span>
+                </div>
+                <div class="material-item">
+                  <img src="items/copper-bar.png" alt="铜锭" />
+                  <span>铜锭 x1</span>
+                </div>
+                <div class="material-item">
+                  <img src="items/iron-bar.png" alt="铁锭" />
+                  <span>铁锭 x1</span>
+                </div>
+              </div>
+            </div>
+            <div class="recipe-details">
+              <div class="detail-item">
+                <i class="fas fa-clock"></i>
+                <span>制作时间: 即时</span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-star"></i>
+                <span>解锁条件: 农业等级8</span>
+              </div>
+            </div>
+            <div class="recipe-description">
+              <p>可以将水果和蔬菜加工成酒和果汁。</p>
+            </div>
+          </div>
+          <!-- 更多配方卡片 -->
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

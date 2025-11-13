@@ -1,0 +1,59 @@
+MIT License
+
+Copyright (c) 2024 星露谷物语助手 (Stardew Valley Assistant)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 第三方声明
+
+本项目中使用的第三方组件和库：
+
+### 前端框架和库
+- **Bootstrap** (https://getbootstrap.com/) - MIT License
+- **jQuery** (https://jquery.com/) - MIT License
+- **Font Awesome** (https://fontawesome.com/) - Font Awesome Free License
+
+### 后端框架和库
+- **Java Servlet API** - Oracle Corporation
+- **MySQL Connector/J** - GPL License
+- **HikariCP** - Apache License 2.0
+- **JSTL** - Apache License 2.0
+
+### 开发工具
+- **Maven** - Apache License 2.0
+- **Tomcat** - Apache License 2.0
+
+## 免责声明
+
+1. 本软件是《星露谷物语》游戏的辅助工具，与游戏官方无关
+2. 本软件仅供学习和研究使用，请勿用于商业目的
+3. 使用本软件产生的任何后果由用户自行承担
+4. 游戏数据可能会因游戏版本更新而变化，本软件不保证数据的实时准确性
+
+## 联系信息
+
+如有任何问题或建议，请联系：
+- 邮箱：support@stardew-assistant.com
+- 项目主页：https://github.com/stardew-assistant/2025zy1
+
+---
+
+**最后更新时间：2024年1月**

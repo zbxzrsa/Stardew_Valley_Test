@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>收益计算器 - 星露谷物语</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="calculator.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fas fa-seedling"></i>
+          <span>星露谷物语</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="subpage-hero">
+      <h1>收益计算器</h1>
+      <p>计算你的农场收益，做个精明的农场主</p>
+    </div>
+
+    <main class="subpage-content">
+      <div class="calculator-container">
+        <div class="calculator-tabs">
+          <button class="calc-tab active" data-tab="crops">
+            <i class="fas fa-leaf"></i> 农作物
+          </button>
+          <button class="calc-tab" data-tab="artisan">
+            <i class="fas fa-wine-bottle"></i> 手工品
+          </button>
+          <button class="calc-tab" data-tab="animals">
+            <i class="fas fa-egg"></i> 动物产品
+          </button>
+        </div>
+
+        <div class="calculator-section active" id="cropsCalc">
+          <div class="input-group">
+            <label>选择作物：</label>
+            <select id="cropSelect">
+              <option value="">请选择作物...</option>
+              <option value="parsnip">防风草</option>
+              <option value="potato">土豆</option>
+              <option value="cauliflower">花椰菜</option>
+              <!-- 更多选项 -->
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>种植数量：</label>
+            <div class="number-input">
+              <button class="decrease"><i class="fas fa-minus"></i></button>
+              <input type="number" id="cropAmount" value="1" min="1" />
+              <button class="increase"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>农业等级：</label>
+            <select id="farmingLevel">
+              <option value="0">0级</option>
+              <option value="1">1级</option>
+              <!-- 更多等级 -->
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>肥料类型：</label>
+            <select id="fertilizer">
+              <option value="none">无</option>
+              <option value="basic">基础肥料</option>
+              <option value="quality">优质肥料</option>
+              <option value="deluxe">豪华肥料</option>
+            </select>
+          </div>
+
+          <div class="calculation-results">
+            <div class="result-card">
+              <h3>基础收益</h3>
+              <div class="result-value" id="baseProfit">0金</div>
+              <p class="result-note">不含任何加成的基础收入</p>
+            </div>
+
+            <div class="result-card">
+              <h3>预期收益</h3>
+              <div class="result-value" id="expectedProfit">0金</div>
+              <p class="result-note">包含品质和技能加成</p>
+            </div>
+
+            <div class="result-card">
+              <h3>投资回报率</h3>
+              <div class="result-value" id="roi">0%</div>
+              <p class="result-note">收益与成本的比率</p>
+            </div>
+          </div>
+
+          <div class="profit-details">
+            <h3>详细分析</h3>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span>种子成本：</span>
+                <span id="seedCost">0金</span>
+              </div>
+              <div class="detail-item">
+                <span>生长周期：</span>
+                <span id="growthTime">0天</span>
+              </div>
+              <div class="detail-item">
+                <span>每日收益：</span>
+                <span id="dailyProfit">0金</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calculator-section" id="artisanCalc">
+          <div class="input-group">
+            <label>选择手工品类型：</label>
+            <select id="artisanSelect">
+              <option value="">请选择手工品...</option>
+              <option value="wine">葡萄酒</option>
+              <option value="cheese">奶酪</option>
+              <option value="honey">蜂蜜</option>
+              <option value="jam">果酱</option>
+              <option value="pickle">泡菜</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>原材料品质：</label>
+            <select id="materialQuality">
+              <option value="normal">普通</option>
+              <option value="silver">银星</option>
+              <option value="gold">金星</option>
+              <option value="iridium">铱星</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>工匠等级：</label>
+            <select id="artisanLevel">
+              <option value="0">0级</option>
+              <option value="5">5级</option>
+              <option value="10">10级</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>生产数量：</label>
+            <div class="number-input">
+              <button class="decrease"><i class="fas fa-minus"></i></button>
+              <input type="number" id="artisanAmount" value="1" min="1" />
+              <button class="increase"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="calculation-results">
+            <div class="result-card">
+              <h3>基础收益</h3>
+              <div class="result-value" id="baseProfit">0金</div>
+              <p class="result-note">不含任何加成的基础收入</p>
+            </div>
+
+            <div class="result-card">
+              <h3>预期收益</h3>
+              <div class="result-value" id="expectedProfit">0金</div>
+              <p class="result-note">包含品质和技能加成</p>
+            </div>
+
+            <div class="result-card">
+              <h3>投资回报率</h3>
+              <div class="result-value" id="roi">0%</div>
+              <p class="result-note">收益与成本的比率</p>
+            </div>
+          </div>
+
+          <div class="profit-details">
+            <h3>详细分析</h3>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span>原材料成本：</span>
+                <span id="materialCost">0金</span>
+              </div>
+              <div class="detail-item">
+                <span>生产时间：</span>
+                <span id="productionTime">0小时</span>
+              </div>
+              <div class="detail-item">
+                <span>每日收益：</span>
+                <span id="dailyProfit">0金</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calculator-section" id="animalCalc">
+          <div class="input-group">
+            <label>选择动物产品：</label>
+            <select id="animalProductSelect">
+              <option value="">请选择产品...</option>
+              <option value="milk">牛奶</option>
+              <option value="egg">鸡蛋</option>
+              <option value="wool">羊毛</option>
+              <option value="truffle">松露</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>动物心情：</label>
+            <select id="animalMood">
+              <option value="normal">普通</option>
+              <option value="happy">开心</option>
+              <option value="delighted">非常开心</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>畜牧等级：</label>
+            <select id="ranchingLevel">
+              <option value="0">0级</option>
+              <option value="5">5级</option>
+              <option value="10">10级</option>
+            </select>
+          </div>
+
+          <div class="calculation-results">
+            <div class="result-card">
+              <h3>基础收益</h3>
+              <div class="result-value" id="baseProfit">0金</div>
+              <p class="result-note">不含任何加成的基础收入</p>
+            </div>
+
+            <div class="result-card">
+              <h3>预期收益</h3>
+              <div class="result-value" id="expectedProfit">0金</div>
+              <p class="result-note">包含品质和技能加成</p>
+            </div>
+
+            <div class="result-card">
+              <h3>投资回报率</h3>
+              <div class="result-value" id="roi">0%</div>
+              <p class="result-note">收益与成本的比率</p>
+            </div>
+          </div>
+
+          <div class="profit-details">
+            <h3>详细分析</h3>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span>动物成本：</span>
+                <span id="animalCost">0金</span>
+              </div>
+              <div class="detail-item">
+                <span>动物心情加成：</span>
+                <span id="moodBonus">0%</span>
+              </div>
+              <div class="detail-item">
+                <span>每日收益：</span>
+                <span id="dailyProfit">0金</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <!-- 页脚内容 -->
+    </footer>
+
+    <script src="calculator.js"></script>
+  </body>
+</html>

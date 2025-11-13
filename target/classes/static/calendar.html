@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>季节日历 - 星露谷物语</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="calendar.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fas fa-seedling"></i>
+          <span>星露谷物语</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="subpage-hero">
+      <h1>季节日历</h1>
+      <p>规划你的农场生活，不错过每个重要时刻</p>
+    </div>
+
+    <main class="subpage-content">
+      <div class="calendar-container">
+        <div class="season-selector">
+          <button class="season-btn active" data-season="spring">
+            <i class="fas fa-seedling"></i>
+            春季
+          </button>
+          <button class="season-btn" data-season="summer">
+            <i class="fas fa-sun"></i>
+            夏季
+          </button>
+          <button class="season-btn" data-season="fall">
+            <i class="fas fa-leaf"></i>
+            秋季
+          </button>
+          <button class="season-btn" data-season="winter">
+            <i class="fas fa-snowflake"></i>
+            冬季
+          </button>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="calendar-header">
+            <div>周一</div>
+            <div>周二</div>
+            <div>周三</div>
+            <div>周四</div>
+            <div>周五</div>
+            <div>周六</div>
+            <div>周日</div>
+          </div>
+          <div class="calendar-days">
+            <!-- 日历格子 -->
+            <div class="calendar-day" data-day="1">
+              <span class="day-number">1</span>
+              <div class="day-content">
+                <div class="event-marker festival">
+                  <i class="fas fa-calendar-day"></i>
+                  春季欢迎节
+                </div>
+                <div class="day-notes">
+                  <div class="note farming">
+                    <i class="fas fa-leaf"></i>
+                    种植春季作物
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 更多日历格子 -->
+          </div>
+        </div>
+
+        <div class="event-details">
+          <div class="event-list">
+            <h3>本季重要事件</h3>
+            <div class="event-item">
+              <div class="event-date">1日</div>
+              <div class="event-info">
+                <h4>春季欢迎节</h4>
+                <p>与村民一起庆祝春季的到来，参加寻蛋活动。</p>
+                <div class="event-rewards">
+                  <span class="reward-tag">草帽</span>
+                  <span class="reward-tag">春季种子包</span>
+                </div>
+              </div>
+            </div>
+            <!-- 更多事件 -->
+          </div>
+
+          <div class="planner-section">
+            <h3>季节规划</h3>
+            <div class="planner-items">
+              <div class="planner-item">
+                <div class="planner-header">
+                  <h4>作物规划</h4>
+                  <button class="add-plan"><i class="fas fa-plus"></i></button>
+                </div>
+                <ul class="plan-list">
+                  <li>
+                    <input type="checkbox" id="plan1" />
+                    <label for="plan1">种植草莓 (1-15日)</label>
+                  </li>
+                  <!-- 更多计划项 -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

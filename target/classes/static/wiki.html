@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>游戏图鉴 - 星露谷物语</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="wiki.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fas fa-seedling"></i>
+          <span>星露谷物语</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="subpage-hero">
+      <h1>游戏图鉴大全</h1>
+      <p>探索星露谷物语的所有物品与秘密</p>
+    </div>
+
+    <main class="subpage-content">
+      <div class="wiki-nav">
+        <button class="wiki-tab active" data-category="crops">
+          <i class="fas fa-leaf"></i> 农作物
+        </button>
+        <button class="wiki-tab" data-category="fish">
+          <i class="fas fa-fish"></i> 鱼类
+        </button>
+        <button class="wiki-tab" data-category="minerals">
+          <i class="fas fa-gem"></i> 矿物
+        </button>
+        <button class="wiki-tab" data-category="artifacts">
+          <i class="fas fa-scroll"></i> 文物
+        </button>
+        <button class="wiki-tab" data-category="cooking">
+          <i class="fas fa-utensils"></i> 料理
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="搜索物品..." />
+        <i class="fas fa-search"></i>
+      </div>
+
+      <div class="wiki-content">
+        <div class="category-section active" id="crops">
+          <div class="season-filter">
+            <button class="season-btn active" data-season="spring">春季</button>
+            <button class="season-btn" data-season="summer">夏季</button>
+            <button class="season-btn" data-season="fall">秋季</button>
+            <button class="season-btn" data-season="year-round">全年</button>
+          </div>
+
+          <div class="items-grid">
+            <div class="item-card">
+              <div class="item-image">
+                <img src="items/parsnip.png" alt="防风草" />
+                <span class="season-tag spring">春</span>
+              </div>
+              <div class="item-info">
+                <h3>防风草</h3>
+                <div class="item-details">
+                  <p><i class="fas fa-clock"></i> 生长期：4天</p>
+                  <p><i class="fas fa-coins"></i> 基础售价：35金</p>
+                  <p><i class="fas fa-seedling"></i> 种子价格：20金</p>
+                </div>
+                <button class="btn-details">查看详情</button>
+              </div>
+            </div>
+            <!-- 更多物品卡片 -->
+          </div>
+        </div>
+
+        <div class="item-details-modal" id="itemModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>物品详情</h2>
+              <button class="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+              <div class="item-full-details">
+                <img
+                  src="items/parsnip.png"
+                  alt="防风草"
+                  class="detail-image"
+                />
+                <div class="detail-info">
+                  <h3>防风草</h3>
+                  <div class="detail-stats">
+                    <div class="stat">
+                      <i class="fas fa-star"></i>
+                      <span>品质加成</span>
+                      <ul>
+                        <li>普通: 35金</li>
+                        <li>银星: 43金</li>
+                        <li>金星: 52金</li>
+                        <li>铱星: 70金</li>
+                      </ul>
+                    </div>
+                    <div class="stat">
+                      <i class="fas fa-heart"></i>
+                      <span>礼物喜好</span>
+                      <ul>
+                        <li class="like">喜欢: 派姆、露丝</li>
+                        <li class="neutral">一般: 大多数村民</li>
+                        <li class="dislike">讨厌: 海莉</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="detail-description">
+                    <h4>描述</h4>
+                    <p>一种根茎类蔬菜，口感清甜。适合新手农民种植。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <!-- 页脚内容 -->
+    </footer>
+
+    <script src="wiki.js"></script>
+  </body>
+</html>

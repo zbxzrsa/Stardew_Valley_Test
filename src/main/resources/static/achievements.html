@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>成就系统 - 星露谷物语</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="achievements.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fas fa-seedling"></i>
+          <span>星露谷物语</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="subpage-hero">
+      <h1>成就系统</h1>
+      <p>记录你在星露谷的每一个里程碑</p>
+      <div class="achievement-summary">
+        <div class="summary-item">
+          <span class="number">24</span>
+          <span class="label">已完成</span>
+        </div>
+        <div class="summary-item">
+          <span class="number">75%</span>
+          <span class="label">完成度</span>
+        </div>
+        <div class="summary-item">
+          <span class="number">8</span>
+          <span class="label">待完成</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="subpage-content">
+      <div class="achievements-container">
+        <div class="achievement-filters">
+          <button class="filter-btn active" data-category="all">全部</button>
+          <button class="filter-btn" data-category="farming">农业</button>
+          <button class="filter-btn" data-category="mining">采矿</button>
+          <button class="filter-btn" data-category="social">社交</button>
+          <button class="filter-btn" data-category="crafting">制作</button>
+          <button class="filter-btn" data-category="collection">收集</button>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card" data-category="farming">
+            <div class="achievement-icon completed">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="achievement-info">
+              <h3>丰收之王</h3>
+              <p>收获1000个农作物</p>
+              <div class="progress-bar">
+                <div class="progress" style="width: 100%"></div>
+                <span>1000/1000</span>
+              </div>
+              <div class="achievement-reward">
+                <i class="fas fa-gift"></i>
+                <span>奖励: 稀有帽子</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement-card" data-category="mining">
+            <div class="achievement-icon in-progress">
+              <i class="fas fa-gem"></i>
+            </div>
+            <div class="achievement-info">
+              <h3>矿洞探险家</h3>
+              <p>到达矿洞第100层</p>
+              <div class="progress-bar">
+                <div class="progress" style="width: 75%"></div>
+                <span>75/100</span>
+              </div>
+              <div class="achievement-reward">
+                <i class="fas fa-gift"></i>
+                <span>奖励: 钻石戒指</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 更多成就卡片 -->
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

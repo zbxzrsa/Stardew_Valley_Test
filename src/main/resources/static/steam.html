@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>绑定Steam与选择存档</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="subpage.css" />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <header class="navbar" style="position:static">
+      <div class="logo"><i class="fas fa-steam"></i><span>Steam绑定与存档</span></div>
+    </header>
+    <main class="container" style="padding-top:2rem">
+      <section class="card" style="padding:1.5rem">
+        <h2><i class="fas fa-link"></i> 绑定Steam账号</h2>
+        <p>输入你的 Steam ID（示例：76561198000000000）。此页面为演示，不会访问真实接口。</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:0.5rem">
+          <input id="steamId" class="form-control" placeholder="输入Steam ID" style="flex:1;padding:0.6rem;border-radius:8px;border:1px solid #ddd" />
+          <button id="bindSteam" class="btn primary"><i class="fas fa-check"></i> 绑定</button>
+        </div>
+        <div id="bindMsg" style="margin-top:0.5rem;color:#2d1810"></div>
+      </section>
+      <section class="card" style="padding:1.5rem;margin-top:1rem">
+        <h2><i class="fas fa-save"></i> 选择或上传存档</h2>
+        <p>上传你的存档 JSON（演示结构：{"days":12,"money":3200,"skills":{"farming":2,"mining":3}}）。</p>
+        <input id="saveFile" type="file" accept="application/json" />
+        <div style="margin-top:0.5rem">
+          <button id="analyze" class="btn secondary"><i class="fas fa-chart-bar"></i> 分析存档</button>
+        </div>
+        <pre id="result" style="background:#fff;border-radius:8px;padding:0.75rem;margin-top:0.75rem;white-space:pre-wrap"></pre>
+      </section>
+      <section style="text-align:center;margin-top:1rem">
+        <button id="backHome" class="btn primary"><i class="fas fa-home"></i> 返回首页并应用推荐</button>
+      </section>
+    </main>
+    <script>
+      const bindBtn = document.getElementById('bindSteam');
+      const steamIdInput = document.getElementById('steamId');
+      const bindMsg = document.getElementById('bindMsg');
+      bindBtn?.addEventListener('click', () => {
+        const id = steamIdInput.value.trim();
+        if (!id) { bindMsg.textContent = '请填写Steam ID'; return; }
+        localStorage.setItem('stardew_steam_id', id);
+        bindMsg.textContent = '绑定成功：' + id;
+      });
+
+      const analyzeBtn = document.getElementById('analyze');
+      const fileInput = document.getElementById('saveFile');
+      const resultEl = document.getElementById('result');
+      analyzeBtn?.addEventListener('click', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) { resultEl.textContent = '请上传存档JSON文件'; return; }
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          const stats = {
+            days: data.days || 1,
+            money: data.money || 0,
+            skills: data.skills || {farming:0,mining:0,foraging:0,fishing:0,combat:0}
+          };
+          localStorage.setItem('stardew_farm_stats', JSON.stringify(stats));
+          resultEl.textContent = '统计结果\n' + JSON.stringify(stats, null, 2);
+        } catch (e) {
+          resultEl.textContent = '解析失败：请确认文件为有效JSON';
+        }
+      });
+
+      document.getElementById('backHome')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+    </script>
+  </body>
+</html>

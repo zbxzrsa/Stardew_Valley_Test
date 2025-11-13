@@ -1,0 +1,7 @@
+com\stardewvalley\web\GuideControllerTest.class
+com\stardewvalley\web\UserControllerTest.class
+com\stardewvalley\web\AuthControllerTest.class
+com\stardewvalley\web\FarmControllerTest.class
+com\stardewvalley\web\PageControllerTest.class
+com\stardewvalley\web\AccountControllerTest.class
+com\stardewvalley\web\HomeControllerTest.class

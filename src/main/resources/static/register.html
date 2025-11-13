@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>注册 - 星露谷牧场</title>
+    <link rel="stylesheet" href="styles/auth.css" />
+    <link rel="stylesheet" href="styles/auth.enhancements.css" />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-header">
+        <img src="images/ranch-logo.svg" alt="星露谷物语" class="auth-logo" />
+        <h2>注册星露谷牧场</h2>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="register-username"><i class="fas fa-user"></i> 用户名</label>
+          <input type="text" id="register-username" placeholder="请输入用户名（至少3个字符）" required />
+          <small class="form-hint">用户名只能包含字母、数字、下划线和中文</small>
+        </div>
+        <div class="form-group">
+          <label for="register-password"><i class="fas fa-lock"></i> 密码</label>
+          <div class="password-input-container">
+            <input type="password" id="register-password" placeholder="请输入密码（至少6位）" required />
+            <button type="button" class="toggle-password" tabindex="-1">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-confirm-password"><i class="fas fa-check-circle"></i> 确认密码</label>
+          <div class="password-input-container">
+            <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required />
+            <button type="button" class="toggle-password" tabindex="-1">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="register-terms" required />
+          <label for="register-terms">我已阅读并同意<a href="#" class="terms-link">服务条款</a></label>
+        </div>
+        <button type="submit" id="register-btn" class="auth-btn">注册</button>
+      </form>
+      <div class="auth-link">
+        已有账号？<a href="login.html">立即登录</a>
+      </div>
+      <div id="register-msg" class="auth-msg"></div>
+    </div>
+
+    <!-- 密码切换逻辑已移至 js/auth.js，并带 DOM 守卫 -->
+    <script src="js/auth.js"></script>
+  </body>
+</html>

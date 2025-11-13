@@ -1,0 +1,438 @@
+@startuml 数据库ER图
+
+' 实体定义
+entity "用户(User)" as user {
+  *用户ID : ObjectId
+  --
+  *用户名 : String
+  *密码 : String
+  *邮箱 : String
+  头像 : String
+  创建时间 : Date
+  最后登录时间 : Date
+}
+
+entity "攻略(Guide)" as guide {
+  *攻略ID : ObjectId
+  --
+  *标题 : String
+  *内容 : String
+  *分类 : String
+  *作者ID : ObjectId
+  创建时间 : Date
+  更新时间 : Date
+  浏览量 : Number
+  点赞数 : Number
+}
+
+entity "农作物(Crop)" as crop {
+  *农作物ID : ObjectId
+  --
+  *名称 : String
+  *季节 : String
+  *生长天数 : Number
+  是否再生 : Boolean
+  *种子价格 : Number
+  *售价 : Number
+  图片URL : String
+}
+
+entity "村民(Villager)" as villager {
+  *村民ID : ObjectId
+  --
+  *名称 : String
+  *生日 : String
+  *喜好物品 : Array
+  *位置 : String
+  *介绍 : String
+  图片URL : String
+}
+
+entity "评论(Comment)" as comment {
+  *评论ID : ObjectId
+  --
+  *内容 : String
+  *作者ID : ObjectId
+  *攻略ID : ObjectId
+  创建时间 : Date
+  点赞数 : Number
+}
+
+' 关系定义
+user ||--o{ guide : 发布
+user ||--o{ comment : 发表
+guide ||--o{ comment : 包含
+crop }o--o{ guide : 关联
+villager }o--o{ guide : 关联
+
+@enduml
+
+@startuml 系统架构图
+
+package "前端" {
+  [浏览器] as browser
+  [HTML/CSS/JS] as frontend
+}
+
+package "后端" {
+  [Express服务器] as server
+  [API路由] as routes
+  [控制器] as controllers
+  [数据模型] as models
+  [中间件] as middleware
+  [工具函数] as utils
+}
+
+database "MongoDB" as db {
+  [用户集合] as users
+  [攻略集合] as guides
+  [农作物集合] as crops
+  [村民集合] as villagers
+  [评论集合] as comments
+}
+
+browser --> frontend : 用户交互
+frontend --> routes : HTTP请求
+routes --> controllers : 路由分发
+controllers --> models : 数据操作
+models --> db : CRUD操作
+controllers --> utils : 调用工具函数
+routes --> middleware : 请求处理
+
+@enduml
+
+@startuml 用例图
+
+left to right direction
+actor 游客 as guest
+actor 注册用户 as user
+actor 管理员 as admin
+
+rectangle "星露谷物语网站" {
+  usecase "浏览攻略" as UC1
+  usecase "搜索内容" as UC2
+  usecase "使用计算器工具" as UC3
+  usecase "查看游戏日历" as UC4
+  usecase "注册账号" as UC5
+  usecase "登录系统" as UC6
+  usecase "发布攻略" as UC7
+  usecase "评论内容" as UC8
+  usecase "收藏攻略" as UC9
+  usecase "管理用户" as UC10
+  usecase "管理内容" as UC11
+  usecase "系统配置" as UC12
+}
+
+guest --> UC1
+guest --> UC2
+guest --> UC3
+guest --> UC4
+guest --> UC5
+guest --> UC6
+
+user --> UC1
+user --> UC2
+user --> UC3
+user --> UC4
+user --> UC7
+user --> UC8
+user --> UC9
+
+admin --> UC1
+admin --> UC2
+admin --> UC10
+admin --> UC11
+admin --> UC12
+
+@enduml
+
+@startuml 类图
+
+class User {
+  -id: ObjectId
+  -username: String
+  -password: String
+  -email: String
+  -avatar: String
+  -createdAt: Date
+  -lastLogin: Date
+  +register(): void
+  +login(): void
+  +updateProfile(): void
+}
+
+class Guide {
+  -id: ObjectId
+  -title: String
+  -content: String
+  -category: String
+  -author: ObjectId
+  -createdAt: Date
+  -updatedAt: Date
+  -views: Number
+  -likes: Number
+  +create(): void
+  +update(): void
+  +delete(): void
+  +view(): void
+  +like(): void
+}
+
+class Comment {
+  -id: ObjectId
+  -content: String
+  -author: ObjectId
+  -guide: ObjectId
+  -createdAt: Date
+  -likes: Number
+  +create(): void
+  +delete(): void
+  +like(): void
+}
+
+class Crop {
+  -id: ObjectId
+  -name: String
+  -season: String
+  -growthDays: Number
+  -regrowth: Boolean
+  -seedPrice: Number
+  -sellPrice: Number
+  -imgUrl: String
+  +calculateProfit(): Number
+}
+
+class Villager {
+  -id: ObjectId
+  -name: String
+  -birthday: String
+  -likes: Array
+  -location: String
+  -description: String
+  -imgUrl: String
+  +getSchedule(): Object
+}
+
+class Calculator {
+  +calculateCropProfit(crop: Crop, quantity: Number): Number
+  +calculateBundleProgress(items: Array): Number
+}
+
+class Calendar {
+  +getEvents(season: String): Array
+  +getBirthdays(season: String): Array
+}
+
+User "1" -- "0..*" Guide : creates >
+User "1" -- "0..*" Comment : writes >
+Guide "1" -- "0..*" Comment : has >
+Calculator -- Crop : uses >
+Calendar -- Villager : references >
+
+@enduml
+
+@startuml 项目结构层次图
+
+folder "星露谷物语网站项目" {
+  folder "js" {
+    file "auth.js"
+    file "ranch.js"
+  }
+  
+  folder "styles" {
+    file "auth.css"
+    file "common.css"
+    file "ranch.css"
+    file "subpage.css"
+  }
+  
+  folder "text" {
+    file "开发者文档.md"
+    file "用户使用手册.md"
+    file "系统图表.puml"
+    file "设计文档.md"
+    file "需求文档.md"
+  }
+  
+  file "achievements.css"
+  file "achievements.html"
+  file "breeding.html"
+  file "bundles.css"
+  file "bundles.html"
+  file "calculator.css"
+  file "calculator.html"
+  file "calculator.js"
+  file "calendar.css"
+  file "calendar.html"
+  file "community.css"
+  file "community.html"
+  file "crafting.css"
+  file "crafting.html"
+  file "farming.html"
+  file "index.html"
+  file "login.html"
+  file "map.css"
+  file "map.html"
+  file "mining.css"
+  file "mining.html"
+  file "package.json"
+  file "package-lock.json"
+  file "ranch.css"
+  file "ranch.html"
+  file "ranch.js"
+  file "register.html"
+  file "script.js"
+  file "server.js"
+  file "styles.css"
+  file "subpage.css"
+  file "tasks.css"
+  file "tasks.html"
+  file "villagers.css"
+  file "villagers.html"
+  file "wiki.css"
+  file "wiki.html"
+  file "wiki.js"
+}
+
+@enduml
+
+@startuml 活动图 - 用户登录流程
+
+start
+:访问登录页面;
+:输入用户名和密码;
+if ("验证用户凭据") then (成功)
+  :设置用户会话;
+  :重定向到主页;
+  stop
+else (失败)
+  :显示错误信息;
+  :重新输入用户名和密码;
+endif
+
+@enduml
+
+@startuml 活动图 - 发布攻略流程
+
+start
+:用户点击"发布攻略";
+:检查用户是否已登录;
+if ("用户是否已登录?") then (是)
+  :跳转到发布页面;
+  :填写攻略标题、内容、分类等信息;
+  :提交攻略;
+  :保存到数据库;
+  :更新用户发布记录;
+  :显示发布成功信息;
+  stop
+else (否)
+  :重定向到登录页面;
+  :用户登录;
+  :返回发布页面;
+endif
+
+@enduml
+
+@startuml 详细数据库ER图
+
+' 实体定义
+entity "用户(User)" as user {
+  *用户ID : ObjectId <<PK>>
+  --
+  *用户名 : String <<Unique>>
+  *密码 : String
+  *邮箱 : String <<Unique>>
+  头像 : String
+  创建时间 : Date
+  最后登录时间 : Date
+}
+
+entity "攻略(Guide)" as guide {
+  *攻略ID : ObjectId <<PK>>
+  --
+  *标题 : String
+  *内容 : String
+  *分类 : String
+  *作者ID : ObjectId <<FK>>
+  创建时间 : Date
+  更新时间 : Date
+  浏览量 : Number
+  点赞数 : Number
+}
+
+entity "农作物(Crop)" as crop {
+  *农作物ID : ObjectId <<PK>>
+  --
+  *名称 : String
+  *季节 : String
+  *生长天数 : Number
+  是否再生 : Boolean
+  *种子价格 : Number
+  *售价 : Number
+  图片URL : String
+}
+
+entity "村民(Villager)" as villager {
+  *村民ID : ObjectId <<PK>>
+  --
+  *名称 : String
+  *生日 : String
+  *喜好物品 : Array
+  *位置 : String
+  *介绍 : String
+  图片URL : String
+}
+
+entity "评论(Comment)" as comment {
+  *评论ID : ObjectId <<PK>>
+  --
+  *内容 : String
+  *作者ID : ObjectId <<FK>>
+  *攻略ID : ObjectId <<FK>>
+  创建时间 : Date
+  点赞数 : Number
+}
+
+entity "收藏(Favorite)" as favorite {
+  *收藏ID : ObjectId <<PK>>
+  --
+  *用户ID : ObjectId <<FK>>
+  *攻略ID : ObjectId <<FK>>
+  收藏时间 : Date
+}
+
+entity "攻略农作物关联(GuideCrop)" as guide_crop {
+  *关联ID : ObjectId <<PK>>
+  --
+  *攻略ID : ObjectId <<FK>>
+  *农作物ID : ObjectId <<FK>>
+}
+
+entity "攻略村民关联(GuideVillager)" as guide_villager {
+  *关联ID : ObjectId <<PK>>
+  --
+  *攻略ID : ObjectId <<FK>>
+  *村民ID : ObjectId <<FK>>
+}
+
+' 关系定义
+user ||--o{ guide : 发布
+user ||--o{ comment : 发表
+user ||--o{ favorite : 收藏
+guide ||--o{ comment : 包含
+guide ||--o{ favorite : 被收藏
+guide ||--o{ guide_crop : 关联农作物
+crop ||--o{ guide_crop : 关联攻略
+guide ||--o{ guide_villager : 关联村民
+villager ||--o{ guide_villager : 关联攻略
+
+' 基数标记
+user ||--o{ guide : "1..*" 
+user ||--o{ comment : "1..*"
+user ||--o{ favorite : "1..*"
+guide ||--o{ comment : "1..*"
+guide ||--o{ favorite : "1..*"
+guide }o--o{ crop : "0..*"
+guide }o--o{ villager : "0..*"
+
+@enduml
